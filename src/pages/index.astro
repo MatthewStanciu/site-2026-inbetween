@@ -1,5 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PostList from "../components/PostList.astro";
+import { getPosts } from "../lib/posts";
+
+const posts = await getPosts(import.meta.env.DEV);
+const recentPosts = posts.slice(0, 3);
 ---
 
 <BaseLayout pageClass="home">
@@ -28,7 +33,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <a href="//x.com/MatthewStanciu" target="_blank">twitter/x</a>{" "}
         or email mattbstanciu at gmail.
       </p>
-      <p><a href="/blog/">blog</a></p>
+      <section id="writing" class="writing" aria-labelledby="writing-heading">
+        <div class="writing-heading">
+          <h2 id="writing-heading">writing</h2>
+          <a href="/rss.xml">RSS</a>
+        </div>
+        {posts.length === 0 ? <p>No posts yet.</p> : <PostList posts={recentPosts} />}
+        {/* Restore this link when there are four published posts.
+        <a href="/writing">...more</a>
+        */}
+      </section>
     </div>
     <img
       class="portrait"

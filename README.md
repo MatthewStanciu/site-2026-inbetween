@@ -17,8 +17,8 @@ The homepage is `src/pages/index.astro`. Shared styles are in
 
 ## Writing posts
 
-Create an `.mdx` file in `src/content/blog/`. Its filename becomes its URL, so
-`my-post.mdx` is available at `/blog/my-post/`.
+Create an `.mdx` file in `src/content/writing/`. Its filename becomes its URL, so
+`my-post.mdx` is available at `/writing/my-post/`.
 
 ```yaml
 ---
@@ -31,11 +31,11 @@ draft: true
 
 `title` and `pubDate` are required. `description`, `updatedDate`, and `draft` are
 optional. Drafts appear in the development server with a draft label and noindex
-metadata. They are excluded from production routes, the production blog index,
-and RSS. Remove `draft: true` or set it to `false` to publish on the next deploy.
+metadata. They are excluded from production routes, the homepage and writing post
+lists, and RSS. Remove `draft: true` or set it to `false` to publish on the next deploy.
 
 `mdx-example.mdx` is an unpublished example with highlighted code, a table, an
-image, and an interactive React component. Preview it at `/blog/mdx-example/`
+image, and an interactive React component. Preview it at `/writing/mdx-example/`
 while running `pnpm dev`.
 
 Import components directly into MDX. Add `client:visible` or `client:load` when a
@@ -47,7 +47,10 @@ import Counter from '../../components/examples/Counter';
 <Counter client:visible />
 ```
 
-The blog index is `/blog/`, and RSS is `/rss.xml`. Posts have their own title,
+The homepage’s writing section at `/#writing` shows the three newest posts. The
+`...more` link to `/writing` is commented out until there are four published posts.
+The writing page remains available and lists every post, newest first. RSS is
+`/rss.xml`. Posts have their own title,
 canonical URL, and Open Graph metadata. Descriptions are included only when a
 post supplies one. The homepage has no description metadata.
 

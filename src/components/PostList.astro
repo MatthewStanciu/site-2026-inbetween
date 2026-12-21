@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/posts';
+
+interface Props {
+  posts: CollectionEntry<'writing'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="writing-list">
+  {posts.map((post) => (
+    <li>
+      <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+      <span class="writing-date">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {post.data.draft && ' · Draft preview'}
+      </span>
+    </li>
+  ))}
+</ul>

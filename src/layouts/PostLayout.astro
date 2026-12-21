@@ -4,7 +4,7 @@ import BaseLayout from './BaseLayout.astro';
 import { formatDate } from '../lib/posts';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: CollectionEntry<'writing'>;
 }
 
 const { post } = Astro.props;
@@ -21,9 +21,8 @@ const { title, description, pubDate, updatedDate, draft } = post.data;
   draft={draft}
 >
   <main>
-    <nav class="page-nav" aria-label="Blog navigation">
-      <a href="/">matthew!</a>
-      <a href="/blog/">all posts</a>
+    <nav class="page-nav" aria-label="Writing navigation">
+      <a href="/writing">all posts</a>
     </nav>
     <article>
       <header class="post-header">
