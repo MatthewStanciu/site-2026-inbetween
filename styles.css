@@ -6,6 +6,7 @@
 }
 
 body {
+  background-color: #f8ffe4;
   font-family: "ABC Prophet", sans-serif;
   font-size: 17px;
   width: calc(100% - 24px);
@@ -18,7 +19,7 @@ p {
 }
 
 a {
-  color: #007a87;
+  color: #007c69;
 }
 
 img {
