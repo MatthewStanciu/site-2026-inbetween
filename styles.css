@@ -9,7 +9,7 @@ body {
   font-family: "ABC Prophet", sans-serif;
   width: calc(100% - 24px);
   max-width: 520px;
-  margin: 0 auto;
+  margin: 4rem auto;
 }
 
 p {
