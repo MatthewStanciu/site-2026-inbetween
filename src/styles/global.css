@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "ABC Prophet";
+  src: url("/ABCProphetVariableEdu-Regular.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+body {
+  background-color: #f8ffe4;
+  font-family: "ABC Prophet", sans-serif;
+  font-size: 17px;
+  width: calc(100% - 24px);
+  max-width: 520px;
+  margin: 4rem auto;
+}
+
+p {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+a {
+  color: #007c69;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-list li {
+  margin-block: 2rem;
+}
+
+.post-list h2 {
+  font-size: 1.25em;
+  margin-bottom: 0.4rem;
+}
+
+.post-date {
+  font-size: 0.9em;
+  margin-top: 0;
+}
+
+.post-page {
+  max-width: 760px;
+}
+
+.post-header {
+  margin-bottom: 2.5rem;
+}
+
+.post-header h1 {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.draft-label {
+  color: #665b28;
+}
+
+.post-content {
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.post-content h2,
+.post-content h3 {
+  line-height: 1.25;
+  margin-top: 2rem;
+  scroll-margin-top: 2rem;
+}
+
+.post-content img {
+  margin-block: 1.5rem;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+:not(pre) > code {
+  background: rgb(0 80 50 / 6%);
+  border-radius: 0.2rem;
+  padding: 0.15em 0.3em;
+}
+
+.post-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1.25rem;
+  border: 1px solid rgb(0 80 50 / 15%);
+  border-radius: 0.3rem;
+  line-height: 1.6;
+}
+
+.post-content blockquote {
+  border-left: 3px solid #007c69;
+  margin-inline: 0;
+  padding-left: 1.25rem;
+}
+
+.post-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.post-content th,
+.post-content td {
+  text-align: left;
+  border-bottom: 1px solid rgb(0 80 50 / 20%);
+  padding: 0.65rem 1rem 0.65rem 0;
+}
+
+.demo {
+  padding: 1.25rem;
+  border: 1px solid rgb(0 80 50 / 20%);
+  border-radius: 0.3rem;
+}
+
+.demo p {
+  margin-top: 0;
+}
+
+.demo button {
+  font: inherit;
+  color: inherit;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+@media (min-width: 1100px) {
+  body.home {
+    max-width: 1040px;
+  }
+
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    grid-template-areas: "portrait bio";
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .bio {
+    grid-area: bio;
+  }
+
+  .bio h1 {
+    margin-top: 0;
+  }
+
+  .portrait {
+    grid-area: portrait;
+  }
+}
