@@ -49,7 +49,30 @@ import Counter from '../../components/examples/Counter';
 <Counter client:visible />
 ```
 
-The homepage’s writing section at `/#writing` shows the three newest posts. The
+## Addendums
+
+An addendum is an MDX post with a `parent` pointing to another post’s ID.
+
+```yaml
+---
+title: "Addendum: a follow-up"
+pubDate: 2026-12-26
+parent: my-post
+draft: true
+---
+```
+
+The homepage and writing index nest addendums under their parent with a `↳`
+arrow and smaller type. Addendums are ordered oldest first under each parent.
+Their pages link to all posts and to the parent. Each has its own URL, date,
+sharing image, and RSS entry once published. Sharing images show the parent title
+above the larger addendum title with a `↳` arrow, in either image layout.
+Drafts and addendums of draft
+parents stay out of production. Missing parents and circular relationships
+produce a content error.
+
+The homepage’s writing section at `/#writing` shows the three newest parent
+posts with their addendums. The
 `...more` link to `/writing` is commented out until there are four published posts.
 The writing page remains available and lists every post, newest first. RSS is
 `/rss.xml`. Posts have their own title,

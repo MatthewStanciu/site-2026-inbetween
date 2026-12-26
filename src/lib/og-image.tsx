@@ -28,7 +28,7 @@ async function loadPublicImage(path: string) {
   return `data:${mimeType};base64,${data.toString('base64')}`;
 }
 
-export async function renderOgImage(title: string, date: Date, options?: OgImageOptions) {
+export async function renderOgImage(title: string, date: Date, options?: OgImageOptions, parentTitle?: string) {
   if (!background) throw new Error('The site background color is missing.');
   const photoLayout = (options?.layout ?? 'photo') === 'photo';
   const [font, image] = await Promise.all([
@@ -84,11 +84,28 @@ export async function renderOgImage(title: string, date: Date, options?: OgImage
           padding: photoLayout ? 80 : '80px 64px 80px 80px',
         }}>
           <div id="og-copy" style={{ display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
-            <div style={{ fontSize, fontWeight: 700, lineHeight: 1.12, overflowWrap: 'anywhere' }}>
-              {title}
-            </div>
-            <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.3, color: photoLayout ? 'rgba(255, 255, 255, 0.75)' : '#68705c' }}>
-              {formatDate(date)}
+            {parentTitle && <div style={{
+              marginBottom: 24,
+              fontSize: Math.max(18, Math.min(30, fontSize * 0.5)),
+              lineHeight: 1.3,
+              color: photoLayout ? 'rgba(255, 255, 255, 0.75)' : '#68705c',
+              overflowWrap: 'anywhere',
+            }}>{parentTitle}</div>}
+            <div style={{ display: 'flex', gap: parentTitle ? 24 : 0 }}>
+              {parentTitle && <div style={{
+                fontSize,
+                lineHeight: 1.12,
+                flexShrink: 0,
+                color: photoLayout ? 'rgba(255, 255, 255, 0.75)' : '#007c69',
+              }}>↳</div>}
+              <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize, fontWeight: 700, lineHeight: 1.12, overflowWrap: 'anywhere' }}>
+                  {title}
+                </div>
+                <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.3, color: photoLayout ? 'rgba(255, 255, 255, 0.75)' : '#68705c' }}>
+                  {formatDate(date)}
+                </div>
+              </div>
             </div>
           </div>
           <div style={{ position: 'absolute', left: 80, bottom: 48, fontSize: 32, fontWeight: 700 }}>

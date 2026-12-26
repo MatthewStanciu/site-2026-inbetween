@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
-import { getPosts } from '../../lib/posts';
+import { getPostGroups } from '../../lib/posts';
 
-const posts = await getPosts(import.meta.env.DEV);
+const groups = await getPostGroups(import.meta.env.DEV);
 ---
 
 <BaseLayout title="writing" pageClass="writing-page">
@@ -13,6 +13,6 @@ const posts = await getPosts(import.meta.env.DEV);
       <a href="/rss.xml">RSS</a>
     </nav>
     <h1>writing</h1>
-    {posts.length === 0 ? <p>No posts yet.</p> : <PostList posts={posts} openInNewTab={false} />}
+    {groups.length === 0 ? <p>No posts yet.</p> : <PostList groups={groups} openInNewTab={false} />}
   </main>
 </BaseLayout>

@@ -1,7 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import { formatDate } from '../lib/posts';
+import HorizontalRule from '../components/HorizontalRule.astro';
+import { formatDate, getPosts } from '../lib/posts';
 
 interface Props {
   post: CollectionEntry<'writing'>;
@@ -9,6 +10,10 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, draft } = post.data;
+const parent = post.data.parent ? await getEntry(post.data.parent) : undefined;
+const addendums = (await getPosts(import.meta.env.DEV))
+  .filter((entry) => entry.data.parent?.id === post.id)
+  .reverse();
 ---
 
 <BaseLayout
@@ -24,12 +29,13 @@ const { title, description, pubDate, updatedDate, draft } = post.data;
     type: 'image/png',
     width: 1200,
     height: 630,
-    alt: `${title} — ${formatDate(pubDate)}`,
+    alt: `${parent ? `${parent.data.title} ↳ ` : ''}${title} — ${formatDate(pubDate)}`,
   }}
 >
   <main>
     <nav class="page-nav" aria-label="Writing navigation">
       <a href="/writing">all posts</a>
+      {parent && <a class="parent-post-link" href={`/writing/${parent.id}/`}>← {parent.data.title}</a>}
     </nav>
     <article>
       <header class="post-header">
@@ -42,6 +48,12 @@ const { title, description, pubDate, updatedDate, draft } = post.data;
       </header>
       <div class="post-content">
         <slot />
+        {addendums.length > 0 && <>
+          <HorizontalRule />
+          {addendums.map((addendum) => (
+            <p><a href={`/writing/${addendum.id}/`}>{addendum.data.title}</a></p>
+          ))}
+        </>}
       </div>
     </article>
   </main>

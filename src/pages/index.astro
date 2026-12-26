@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostList from "../components/PostList.astro";
-import { getPosts } from "../lib/posts";
+import { getPostGroups } from "../lib/posts";
 
-const posts = await getPosts(import.meta.env.DEV);
-const recentPosts = posts.slice(0, 3);
+const groups = await getPostGroups(import.meta.env.DEV);
+const recentGroups = groups.slice(0, 3);
 ---
 
 <BaseLayout pageClass="home">
@@ -38,7 +38,7 @@ const recentPosts = posts.slice(0, 3);
           <h2 id="writing-heading">writing</h2>
           <a href="/rss.xml">RSS</a>
         </div>
-        {posts.length === 0 ? <p>No posts yet.</p> : <PostList posts={recentPosts} openInNewTab={false} />}
+        {groups.length === 0 ? <p>No posts yet.</p> : <PostList groups={recentGroups} openInNewTab={false} />}
         {/* Restore this link when there are four published posts.
         <a href="/writing">...more</a>
         */}
