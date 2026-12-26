@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -10,6 +10,7 @@ const writing = defineCollection({
     updatedDate: z.coerce.date().optional(),
     description: z.string().optional(),
     draft: z.boolean().default(false),
+    parent: reference('writing').optional(),
     og: z.object({
       layout: z.enum(['photo', 'portrait']).default('photo'),
       portrait: z.string().optional(),

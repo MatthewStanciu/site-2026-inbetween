@@ -5,6 +5,10 @@
   font-display: swap;
 }
 
+:root {
+  --link-color: #007c69;
+}
+
 body {
   background-color: #f8ffe4;
   font-family: "ABC Prophet", sans-serif;
@@ -24,7 +28,7 @@ p {
 }
 
 a {
-  color: #007c69;
+  color: var(--link-color);
 }
 
 img {
@@ -38,6 +42,13 @@ img {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 2.5rem;
+}
+
+.parent-post-link {
+  max-width: 75%;
+  font-size: 0.925rem;
+  line-height: 1.4;
+  text-align: right;
 }
 
 .writing {
@@ -79,6 +90,26 @@ img {
   color: #3a5142;
 }
 
+.addendum-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1rem;
+}
+
+.addendum-entry {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.addendum-arrow {
+  color: #3a5142;
+}
+
+.addendum-entry .writing-date {
+  font-size: 0.85rem;
+}
+
 .post-date {
   font-size: 0.875rem;
   color: #68705c;
@@ -110,6 +141,14 @@ img {
 
 .post-content p {
   line-height: inherit;
+}
+
+.post-content hr,
+.post-divider {
+  width: 50%;
+  margin: 2.5rem auto;
+  border: 0;
+  border-top: 0.25rem solid var(--link-color);
 }
 
 .post-content h2,
