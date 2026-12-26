@@ -14,6 +14,10 @@ body {
   margin: 4rem auto;
 }
 
+body.home {
+  font-size: 1.0625rem;
+}
+
 p {
   line-height: 1.5;
   text-wrap: pretty;
@@ -200,7 +204,7 @@ code {
 
 @media (min-width: 1100px) {
   body.home {
-    max-width: 1040px;
+    max-width: 1000px;
   }
 
   .home-layout {
