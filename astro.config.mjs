@@ -7,6 +7,9 @@ import rehypeNewTabLinks from './src/plugins/rehype-new-tab-links.mjs';
 export default defineConfig({
   site: 'https://matthewstanciu.com',
   output: 'static',
+  redirects: {
+    '/writing/how-to-remove-negativity-from-social-feeds': '/writing/how-to-remove-all-negativity-from-your-social-feeds/',
+  },
   devToolbar: { enabled: false },
   integrations: [mdx(), react()],
   markdown: {

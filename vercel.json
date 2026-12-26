@@ -2,5 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "buildCommand": "pnpm build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/writing/how-to-remove-negativity-from-social-feeds",
+      "destination": "/writing/how-to-remove-all-negativity-from-your-social-feeds/",
+      "permanent": true
+    },
+    {
+      "source": "/og/how-to-remove-negativity-from-social-feeds.png",
+      "destination": "/og/how-to-remove-all-negativity-from-your-social-feeds.png",
+      "permanent": true
+    }
+  ]
 }
