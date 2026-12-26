@@ -4,10 +4,12 @@ An Astro site with MDX posts, React components, syntax highlighting, and RSS.
 
 ## Development
 
-Use pnpm 10. The project selects Node.js 24 through `.npmrc` so pnpm commands
-run with a compatible runtime. An `.nvmrc` is also provided for nvm users.
+Use Node.js 24 and pnpm 10. The `engines.node` field in `package.json` selects
+Node 24 on Vercel. The `.nvmrc` provides the same major version for local development.
 
 ```sh
+nvm install
+nvm use
 pnpm install
 pnpm dev
 ```
