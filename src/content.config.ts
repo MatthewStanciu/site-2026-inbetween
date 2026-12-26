@@ -10,6 +10,10 @@ const writing = defineCollection({
     updatedDate: z.coerce.date().optional(),
     description: z.string().optional(),
     draft: z.boolean().default(false),
+    og: z.object({
+      layout: z.enum(['photo', 'portrait']).default('photo'),
+      portrait: z.string().optional(),
+    }).optional(),
   }),
 });
 

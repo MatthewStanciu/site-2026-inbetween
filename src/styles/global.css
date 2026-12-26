@@ -8,7 +8,7 @@
 body {
   background-color: #f8ffe4;
   font-family: "ABC Prophet", sans-serif;
-  font-size: 17px;
+  font-size: 1.16rem;
   width: calc(100% - 24px);
   max-width: 520px;
   margin: 4rem auto;
@@ -50,11 +50,11 @@ img {
 
 .writing-heading h2 {
   margin: 0;
-  font-size: 1.25em;
+  font-size: 1.4453125rem;
 }
 
 .writing-heading > a {
-  font-size: 0.85em;
+  font-size: 0.9828125rem;
 }
 
 .writing-list {
@@ -71,25 +71,27 @@ img {
 .writing-date {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.8em;
+  font-size: 0.925rem;
   color: #3a5142;
 }
 
 .post-date {
-  font-size: 0.9em;
-  margin-top: 0;
+  font-size: 0.875rem;
+  color: #68705c;
+  margin: 0;
 }
 
 .post-page {
-  max-width: 760px;
+  max-width: 620px;
 }
 
 .post-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 
 .post-header h1 {
   line-height: 1.2;
+  margin-bottom: 0.75rem;
   overflow-wrap: anywhere;
 }
 
@@ -98,8 +100,12 @@ img {
 }
 
 .post-content {
-  line-height: 1.65;
+  line-height: 1.75;
   overflow-wrap: break-word;
+}
+
+.post-content p {
+  line-height: inherit;
 }
 
 .post-content h2,
@@ -113,9 +119,25 @@ img {
   margin-block: 1.5rem;
 }
 
+.post-content figure {
+  margin: 1.5rem 0;
+}
+
+.post-content figure img {
+  margin: 0;
+}
+
+.post-content figcaption {
+  margin-top: 0.5rem;
+  color: #666;
+  font-size: 0.925rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
 code {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.85em;
+  font-size: 0.9828125rem;
 }
 
 :not(pre) > code {

@@ -54,6 +54,34 @@ The writing page remains available and lists every post, newest first. RSS is
 canonical URL, and Open Graph metadata. Descriptions are included only when a
 post supplies one. The homepage has no description metadata.
 
+Each post generates a PNG sharing image at `/og/<post-id>.png`, with its title
+and publication date in ABC Prophet over a dimmed photo, with a “matthew!”
+signature. The background photo is `public/og-background.jpg`. Images are
+available in the development server and prerendered during production builds.
+Draft images follow the same visibility rules as draft posts. The homepage keeps
+its portrait sharing image.
+
+The dimmed-photo design is the default when a post has no `og` frontmatter.
+To use the pale background and portrait on the right, add the following.
+
+```yaml
+og:
+  layout: portrait
+```
+
+This uses `public/og-image.jpg` as the portrait. To choose a different portrait
+for that post, put an image in `public/` and specify its site-relative path.
+JPEG and PNG files work well.
+
+```yaml
+og:
+  layout: portrait
+  portrait: /posts/my-post/portrait.jpg
+```
+
+Use `og.layout: photo` to select the default design explicitly. Both designs
+include the title, publication date, and “matthew!” signature.
+
 ## Build and deploy
 
 ```sh

@@ -2,13 +2,15 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
+import rehypeNewTabLinks from './src/plugins/rehype-new-tab-links.mjs';
 
 export default defineConfig({
   site: 'https://matthewstanciu.com',
   output: 'static',
+  devToolbar: { enabled: false },
   integrations: [mdx(), react()],
   markdown: {
-    processor: unified(),
+    processor: unified({ rehypePlugins: [rehypeNewTabLinks] }),
     shikiConfig: {
       theme: 'github-light',
     },

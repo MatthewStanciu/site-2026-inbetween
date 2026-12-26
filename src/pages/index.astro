@@ -38,7 +38,7 @@ const recentPosts = posts.slice(0, 3);
           <h2 id="writing-heading">writing</h2>
           <a href="/rss.xml">RSS</a>
         </div>
-        {posts.length === 0 ? <p>No posts yet.</p> : <PostList posts={recentPosts} />}
+        {posts.length === 0 ? <p>No posts yet.</p> : <PostList posts={recentPosts} openInNewTab={false} />}
         {/* Restore this link when there are four published posts.
         <a href="/writing">...more</a>
         */}

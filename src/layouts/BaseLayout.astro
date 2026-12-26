@@ -9,6 +9,13 @@ interface Props {
   publishedDate?: Date;
   updatedDate?: Date;
   draft?: boolean;
+  image?: {
+    src: string;
+    type: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
 }
 
 const {
@@ -19,9 +26,16 @@ const {
   publishedDate,
   updatedDate,
   draft = false,
+  image = {
+    src: '/og-image.jpg',
+    type: 'image/jpeg',
+    width: 1200,
+    height: 1600,
+    alt: 'Matthew standing beside curved glass walls.',
+  },
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL('/og-image.jpg', Astro.site);
+const imageUrl = new URL(image.src, Astro.site);
 const documentTitle = title === 'matthew!' ? title : `${title} | matthew!`;
 ---
 
@@ -39,11 +53,11 @@ const documentTitle = title === 'matthew!' ? title : `${title} | matthew!`;
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:image" content={image} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="1600" />
-    <meta property="og:image:alt" content="Matthew standing beside curved glass walls." />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content={image.type} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
     {publishedDate && <meta property="article:published_time" content={publishedDate.toISOString()} />}
     {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
   </head>

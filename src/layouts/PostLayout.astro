@@ -19,6 +19,13 @@ const { title, description, pubDate, updatedDate, draft } = post.data;
   publishedDate={pubDate}
   updatedDate={updatedDate}
   draft={draft}
+  image={{
+    src: `/og/${post.id}.png`,
+    type: 'image/png',
+    width: 1200,
+    height: 630,
+    alt: `${title} — ${formatDate(pubDate)}`,
+  }}
 >
   <main>
     <nav class="page-nav" aria-label="Writing navigation">
