@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { formatDate } from '../lib/posts';
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, draft } = post.data;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageClass="post-page"
+  article
+  publishedDate={pubDate}
+  updatedDate={updatedDate}
+  draft={draft}
+  image={{
+    src: `/og/${post.id}.png`,
+    type: 'image/png',
+    width: 1200,
+    height: 630,
+    alt: `${title} — ${formatDate(pubDate)}`,
+  }}
+>
+  <main>
+    <nav class="page-nav" aria-label="Writing navigation">
+      <a href="/writing">all posts</a>
+    </nav>
+    <article>
+      <header class="post-header">
+        {draft && <p class="draft-label">Draft preview</p>}
+        <h1>{title}</h1>
+        <p class="post-date">
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {updatedDate && <> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
+        </p>
+      </header>
+      <div class="post-content">
+        <slot />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

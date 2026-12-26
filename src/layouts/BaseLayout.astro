@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  pageClass?: string;
+  article?: boolean;
+  publishedDate?: Date;
+  updatedDate?: Date;
+  draft?: boolean;
+  image?: {
+    src: string;
+    type: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
+}
+
+const {
+  title = 'matthew!',
+  description,
+  pageClass,
+  article = false,
+  publishedDate,
+  updatedDate,
+  draft = false,
+  image = {
+    src: '/og-image.jpg',
+    type: 'image/jpeg',
+    width: 1200,
+    height: 1600,
+    alt: 'Matthew standing beside curved glass walls.',
+  },
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const deploymentOrigin = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : Astro.site;
+const socialOrigin = import.meta.env.DEV ? Astro.url.origin : deploymentOrigin;
+const socialUrl = new URL(Astro.url.pathname, socialOrigin);
+const imageUrl = new URL(image.src, socialOrigin);
+const documentTitle = title === 'matthew!' ? title : `${title} | matthew!`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{documentTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="matthew!" href="/rss.xml" />
+    {description && <meta name="description" content={description} />}
+    {draft && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={socialUrl} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content={image.type} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={image.alt} />
+    {publishedDate && <meta property="article:published_time" content={publishedDate.toISOString()} />}
+    {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+  </head>
+  <body class={pageClass}>
+    <slot />
+  </body>
+</html>

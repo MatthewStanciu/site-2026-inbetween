@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostList from "../components/PostList.astro";
+import { getPosts } from "../lib/posts";
+
+const posts = await getPosts(import.meta.env.DEV);
+const recentPosts = posts.slice(0, 3);
+---
+
+<BaseLayout pageClass="home">
+  <main class="home-layout">
+    <div class="bio">
+      <h1>matthew!</h1>
+      <p>
+        Hi! I’m Matthew. I’m from Indiana and currently live in
+        San&nbsp;Francisco.
+      </p>
+      <p>
+        Today I work on making{" "}
+        <a href="https://vercel.com" target="_blank">Vercel</a>’s CDN fast.
+        In past lives I (re-)started{" "}
+        <a href="https://purduehackers.com" target="_blank">Purdue&nbsp;Hackers</a>{" "}
+        and ran the Clubs program at{" "}
+        <a href="https://hackclub.com" target="_blank">Hack&nbsp;Club</a>.
+      </p>
+      <p>
+        By night I run an internet radio series called{" "}
+        <a href="https://greenlight.church" target="_blank">Green&nbsp;Light</a>,
+        which streams every other Friday. You should tune in :D
+      </p>
+      <p>
+        You can find me on{" "}
+        <a href="//x.com/MatthewStanciu" target="_blank">twitter/x</a>{" "}
+        or email mattbstanciu at gmail.
+      </p>
+      <section id="writing" class="writing" aria-labelledby="writing-heading">
+        <div class="writing-heading">
+          <h2 id="writing-heading">writing</h2>
+          <a href="/rss.xml">RSS</a>
+        </div>
+        {posts.length === 0 ? <p>No posts yet.</p> : <PostList posts={recentPosts} openInNewTab={false} />}
+        {/* Restore this link when there are four published posts.
+        <a href="/writing">...more</a>
+        */}
+      </section>
+    </div>
+    <img
+      class="portrait"
+      src="/IMG_5255.avif"
+      alt="Matthew standing beside curved glass walls."
+      width="1200"
+      height="1600"
+    />
+  </main>
+</BaseLayout>
