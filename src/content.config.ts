@@ -9,6 +9,7 @@ const writing = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     description: z.string().optional(),
+    rssGuid: z.url().optional(),
     draft: z.boolean().default(false),
     parent: reference('writing').optional(),
     og: z.object({

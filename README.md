@@ -36,6 +36,10 @@ optional. Drafts appear in the development server with a draft label and noindex
 metadata. They are excluded from production routes, the homepage and writing post
 lists, and RSS. Remove `draft: true` or set it to `false` to publish on the next deploy.
 
+When changing the slug of a published post, set `rssGuid` to its original RSS
+identifier (normally its original full URL) and keep it unchanged afterward.
+This preserves its identity for feed readers while its link uses the new URL.
+
 `mdx-example.mdx` is an unpublished example with highlighted code, a table, an
 image, and an interactive React component. Preview it at `/writing/mdx-example/`
 while running `pnpm dev`.

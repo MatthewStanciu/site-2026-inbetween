@@ -10,6 +10,7 @@ export default defineConfig({
   redirects: {
     '/writing/how-to-remove-negativity-from-social-feeds': '/writing/how-to-remove-all-negativity-from-your-social-feeds/',
   },
+  build: { redirects: false },
   devToolbar: { enabled: false },
   integrations: [mdx(), react()],
   markdown: {
