@@ -51,7 +51,7 @@ const addendums = (await getPosts(import.meta.env.DEV))
         {addendums.length > 0 && <>
           <HorizontalRule />
           {addendums.map((addendum) => (
-            <p><a href={`/writing/${addendum.id}/`}>{addendum.data.title}</a></p>
+            <p><a href={`/writing/${addendum.id}/`}>Addendum: {addendum.data.title}</a></p>
           ))}
         </>}
       </div>

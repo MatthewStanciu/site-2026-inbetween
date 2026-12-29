@@ -21,7 +21,7 @@ const { groups, openInNewTab = true, nested = false } = Astro.props;
             href={`/writing/${post.id}/`}
             target={openInNewTab ? '_blank' : undefined}
             rel={openInNewTab ? 'noopener' : undefined}
-          >{post.data.title}</a>
+          >{post.data.parent && 'Addendum: '}{post.data.title}</a>
           <span class="writing-date">
             <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
             {post.data.draft && ' · Draft preview'}

@@ -59,7 +59,7 @@ An addendum is an MDX post with a `parent` pointing to another post’s ID.
 
 ```yaml
 ---
-title: "Addendum: a follow-up"
+title: "A follow-up"
 pubDate: 2026-12-26
 parent: my-post
 draft: true
@@ -68,6 +68,8 @@ draft: true
 
 The homepage and writing index nest addendums under their parent with a `↳`
 arrow and smaller type. Addendums are ordered oldest first under each parent.
+These lists automatically prefix the title with “Addendum: ”. Leave that prefix
+out of the post’s title so its page and sharing image use the title alone.
 Their pages link to all posts and to the parent. Each has its own URL, date,
 sharing image, and RSS entry once published. Sharing images show the parent title
 above the larger addendum title with a `↳` arrow, in either image layout.
