@@ -194,6 +194,13 @@ duplicate avatar in its Mastodon layout. The payload stays within Discord’s
 3,000-byte limit, omitting excess media and then truncating long text as needed.
 ActivityStreams and Open Graph remain available for other clients and fallbacks.
 
+An isolated experiment at `/previews/x/stream/<entry-id>/` mimics the old
+`twitter-og` metadata: Twitter branding, author tags, the portrait touch icon,
+and a fictitious X status URL. It omits ActivityStreams and Discord components
+so they cannot override the experiment. Share this test URL after deployment
+to check whether Discord selects its native X layout; that behavior is unverified.
+These pages are marked `noindex, nofollow` and are not linked from the site.
+
 Vercel headers preserve the JSON content types for these static endpoints.
 Development and preview deployments use their own hostname for discovery and media
 URLs; canonical page links continue to use the production site.

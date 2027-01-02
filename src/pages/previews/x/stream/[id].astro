@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getStreamEntries } from '../../../../lib/stream';
+import { getSocialOrigin } from '../../../../lib/site';
+import { renderStreamPreview, STREAM_AUTHOR } from '../../../../lib/stream-social';
+
+export async function getStaticPaths() {
+  return (await getStreamEntries())
+    .map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'stream'>;
+}
+
+const { entry } = Astro.props;
+const preview = await renderStreamPreview(entry, getSocialOrigin(Astro.url, Astro.site));
+// Deliberately fictitious: this isolated experiment tests whether X metadata
+// selects Discord's native author row without ActivityStreams discovery.
+const pretendTweet = `https://x.com/MatthewStanciu/status/${entry.id}`;
+const title = `${STREAM_AUTHOR} on Twitter`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>X preview experiment</title>
+    <link rel="canonical" href={pretendTweet} />
+    <link rel="icon" href={preview.iconUrl} />
+    <link rel="apple-touch-icon" href={preview.iconUrl} sizes="180x180" />
+    <meta name="theme-color" content="#1ca0f2" />
+    <meta property="og:site_name" content="Twitter" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pretendTweet} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={preview.text} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={preview.text} />
+    <meta name="twitter:site" content="@MatthewStanciu" />
+    <meta name="twitter:creator" content="@MatthewStanciu" />
+    {preview.media.filter((media) => media.type === 'image').map((media) => <>
+      <meta property="og:image" content={media.url} />
+      <meta name="twitter:image" content={media.url} />
+    </>)}
+  </head>
+  <body>
+    <p>Experimental preview metadata: this stream entry is not an actual tweet.</p>
+    <p><a href={preview.url}>Read the stream entry</a></p>
+  </body>
+</html>
