@@ -23,13 +23,19 @@ const hasVisiblePosts = groups.some(({ post }) => showNotes || post.data.type ==
       <WritingTabs active="post" />
       <div class="writing-index-actions">
         <label class="notes-toggle" hidden>
-          <input type="checkbox" data-show-notes checked={showNotes} aria-controls="writing-posts" />
+          <input type="checkbox" data-show-notes checked={showNotes} aria-controls="writing-posts">
           show notes
         </label>
         <a href="/rss.xml">RSS</a>
       </div>
     </div>
-    {!showNotes && <noscript><p><a href="/writing/notes/">show notes</a></p></noscript>}
+    {!showNotes && (
+      <noscript>
+        <p>
+          <a href="/writing/notes/">show notes</a>
+        </p>
+      </noscript>
+    )}
     <div class="writing-results">
       <PostList groups={groups} openInNewTab={false} filterNotes showNotes={showNotes} />
       <p data-writing-empty hidden={hasVisiblePosts}>No writing yet.</p>
@@ -38,5 +44,5 @@ const hasVisiblePosts = groups.some(({ post }) => showNotes || post.data.type ==
 </BaseLayout>
 
 <script>
-  import '../scripts/writing-index';
+import '../scripts/writing-index';
 </script>

@@ -10,7 +10,10 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "format": "node scripts/copy-quotes.mjs --write && biome format --write .",
+    "format:check": "biome format . && node scripts/copy-quotes.mjs",
+    "format:copy": "node scripts/copy-quotes.mjs --write"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -28,9 +31,17 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/compiler-rs": "0.6.0",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "^24.19.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^5.9.3"
+    "remark-frontmatter": "5.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-mdx": "3.1.1",
+    "remark-parse": "11.0.0",
+    "smartypants": "0.2.2",
+    "typescript": "^5.9.3",
+    "unified": "11.0.5"
   }
 }

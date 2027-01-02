@@ -1,8 +1,9 @@
 import { getCollection } from 'astro:content';
 
 export async function getStreamEntries() {
-  return (await getCollection('stream'))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.id.localeCompare(a.id));
+  return (await getCollection('stream')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.id.localeCompare(a.id),
+  );
 }
 
 export function formatStreamDate(date: Date) {

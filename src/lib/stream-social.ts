@@ -28,11 +28,12 @@ export const STREAM_SITE_NAME = 'matthew! — stream';
 // identity keeps them stable when an existing entry's slug changes.
 export function getStreamSocialId(entry: Entry) {
   const originalPath = entry.data.rssGuid ? new URL(entry.data.rssGuid).pathname : undefined;
-  const identity = originalPath && /^\/(stream|log)\//.test(originalPath)
-    ? originalPath.replace(/^\/(stream|log)\//, '').replace(/\/$/, '')
-    : entry.data.rssGuid ?? entry.id;
+  const identity =
+    originalPath && /^\/(stream|log)\//.test(originalPath)
+      ? originalPath.replace(/^\/(stream|log)\//, '').replace(/\/$/, '')
+      : (entry.data.rssGuid ?? entry.id);
   const hash = createHash('sha256').update(identity).digest().readBigUInt64BE();
-  return ((hash & 0x7fffffffffffffffn) || 1n).toString();
+  return (hash & 0x7fffffffffffffffn || 1n).toString();
 }
 
 export async function getStreamSocialPaths() {
@@ -46,7 +47,30 @@ export async function getStreamSocialPaths() {
   });
 }
 
-const allowedTags = new Set(['p', 'br', 'strong', 'b', 'em', 'i', 'a', 'blockquote', 'code', 'pre', 'ul', 'ol', 'li', 'img', 'video', 'audio', 'source', 'h1', 'h2', 'h3', 'h4', 'hr']);
+const allowedTags = new Set([
+  'p',
+  'br',
+  'strong',
+  'b',
+  'em',
+  'i',
+  'a',
+  'blockquote',
+  'code',
+  'pre',
+  'ul',
+  'ol',
+  'li',
+  'img',
+  'video',
+  'audio',
+  'source',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'hr',
+]);
 const omittedTags = new Set(['script', 'style', 'noscript', 'template']);
 
 function cleanHtml(parent: HtmlTree | HtmlElement, base: string) {
@@ -67,10 +91,15 @@ function cleanHtml(parent: HtmlTree | HtmlElement, base: string) {
         if (['href', 'src', 'poster'].includes(name)) {
           try {
             const url = new URL(String(value), base);
-            if (['https:', 'http:'].includes(url.protocol) || (name === 'href' && url.protocol === 'mailto:')) {
+            if (
+              ['https:', 'http:'].includes(url.protocol) ||
+              (name === 'href' && url.protocol === 'mailto:')
+            ) {
               properties[name] = url.href;
             }
-          } catch { /* Ignore malformed links in the preview. */ }
+          } catch {
+            /* Ignore malformed links in the preview. */
+          }
         } else if (name === 'width' || name === 'height') {
           const size = Number(value);
           if (Number.isFinite(size) && size > 0) properties[name] = size;
@@ -88,18 +117,39 @@ function findMedia(parent: HtmlTree | HtmlElement): Media[] {
   for (const node of parent.children) {
     if (node.type !== 'element') continue;
     if (['img', 'video', 'audio'].includes(node.tagName)) {
-      const source = node.children.find((child) => child.type === 'element' && child.tagName === 'source') as HtmlElement | undefined;
+      const source = node.children.find(
+        (child) => child.type === 'element' && child.tagName === 'source',
+      ) as HtmlElement | undefined;
       const url = node.properties.src ?? source?.properties.src;
       if (typeof url === 'string') {
-        const type = node.tagName === 'img' ? 'image' : node.tagName as 'video' | 'audio';
+        const type = node.tagName === 'img' ? 'image' : (node.tagName as 'video' | 'audio');
         const extension = new URL(url).pathname.split('.').pop()?.toLowerCase();
-        const types: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4' };
+        const types: Record<string, string> = {
+          jpg: 'image/jpeg',
+          jpeg: 'image/jpeg',
+          png: 'image/png',
+          webp: 'image/webp',
+          gif: 'image/gif',
+          avif: 'image/avif',
+          mp4: 'video/mp4',
+          webm: 'video/webm',
+          mp3: 'audio/mpeg',
+          m4a: 'audio/mp4',
+        };
         media.push({
           type,
           url,
-          previewUrl: type === 'image' ? url : typeof node.properties.poster === 'string' ? node.properties.poster : null,
+          previewUrl:
+            type === 'image'
+              ? url
+              : typeof node.properties.poster === 'string'
+                ? node.properties.poster
+                : null,
           description: typeof node.properties.alt === 'string' ? node.properties.alt : null,
-          mediaType: String(node.properties.type ?? source?.properties.type ?? types[extension ?? ''] ?? '') || undefined,
+          mediaType:
+            String(
+              node.properties.type ?? source?.properties.type ?? types[extension ?? ''] ?? '',
+            ) || undefined,
           width: typeof node.properties.width === 'number' ? node.properties.width : undefined,
           height: typeof node.properties.height === 'number' ? node.properties.height : undefined,
         });
@@ -117,7 +167,9 @@ export async function renderStreamPreview(entry: Entry, origin: string) {
   container.addServerRenderer({ renderer: mdxRenderer });
   container.addServerRenderer({ renderer: reactRenderer });
   container.addClientRenderer({ name: '@astrojs/react', entrypoint: '@astrojs/react/client.js' });
-  const tree = fromHtml(await container.renderToString(Content, { request: new Request(url) }), { fragment: true });
+  const tree = fromHtml(await container.renderToString(Content, { request: new Request(url) }), {
+    fragment: true,
+  });
   cleanHtml(tree, url);
   return {
     id: getStreamSocialId(entry),
@@ -179,22 +231,48 @@ export function streamStatus(entry: Entry, preview: Preview) {
     card: null,
     poll: null,
     account: {
-      id: '1', username: 'matthew', acct: 'matthew', display_name: STREAM_AUTHOR,
-      url: home, uri: preview.actorUrl, avatar: preview.iconUrl, avatar_static: preview.iconUrl,
-      locked: false, bot: false, group: false, discoverable: false,
-      created_at: entry.data.pubDate.toISOString(), note: '',
-      header: '', header_static: '', followers_count: 0, following_count: 0, statuses_count: 0,
-      emojis: [], fields: [],
+      id: '1',
+      username: 'matthew',
+      acct: 'matthew',
+      display_name: STREAM_AUTHOR,
+      url: home,
+      uri: preview.actorUrl,
+      avatar: preview.iconUrl,
+      avatar_static: preview.iconUrl,
+      locked: false,
+      bot: false,
+      group: false,
+      discoverable: false,
+      created_at: entry.data.pubDate.toISOString(),
+      note: '',
+      header: '',
+      header_static: '',
+      followers_count: 0,
+      following_count: 0,
+      statuses_count: 0,
+      emojis: [],
+      fields: [],
     },
     application: { name: 'matthew!', website: new URL('/stream/', home).href },
     media_attachments: preview.media.map((media, index) => ({
-      id: `${preview.id}-${index}`, type: media.type, url: media.url,
-      preview_url: media.previewUrl, remote_url: null, text_url: null,
+      id: `${preview.id}-${index}`,
+      type: media.type,
+      url: media.url,
+      preview_url: media.previewUrl,
+      remote_url: null,
+      text_url: null,
       description: media.description,
-      meta: media.width && media.height ? { original: {
-        width: media.width, height: media.height,
-        size: `${media.width}x${media.height}`, aspect: media.width / media.height,
-      } } : {},
+      meta:
+        media.width && media.height
+          ? {
+              original: {
+                width: media.width,
+                height: media.height,
+                size: `${media.width}x${media.height}`,
+                aspect: media.width / media.height,
+              },
+            }
+          : {},
     })),
   };
 }

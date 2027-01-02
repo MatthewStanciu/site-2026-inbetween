@@ -63,10 +63,17 @@ if (index) {
           pointerEvents: 'none',
         });
         list.append(ghost);
-        void animate(ghost, [
-          { opacity: 1, transform: 'translateY(0)' },
-          { opacity: 0, transform: 'translateY(-6px)' },
-        ], 160).finished.then(() => ghost.remove(), () => ghost.remove());
+        void animate(
+          ghost,
+          [
+            { opacity: 1, transform: 'translateY(0)' },
+            { opacity: 0, transform: 'translateY(-6px)' },
+          ],
+          160,
+        ).finished.then(
+          () => ghost.remove(),
+          () => ghost.remove(),
+        );
       }
     }
 
@@ -76,15 +83,21 @@ if (index) {
         const previous = before.get(item);
         if (previous) {
           const offset = previous.top - item.getBoundingClientRect().top;
-          if (Math.abs(offset) > 0.5) animate(item, [
-            { transform: `translateY(${offset}px)` },
-            { transform: 'translateY(0)' },
-          ], 240);
+          if (Math.abs(offset) > 0.5)
+            animate(
+              item,
+              [{ transform: `translateY(${offset}px)` }, { transform: 'translateY(0)' }],
+              240,
+            );
         } else {
-          animate(item, [
-            { opacity: 0, transform: 'translateY(-6px)' },
-            { opacity: 1, transform: 'translateY(0)' },
-          ], 220);
+          animate(
+            item,
+            [
+              { opacity: 0, transform: 'translateY(-6px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            220,
+          );
         }
       }
     }

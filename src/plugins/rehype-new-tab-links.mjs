@@ -12,13 +12,20 @@ export default function rehypeNewTabLinks() {
         node.properties.rel = addNoopener(node.properties.rel);
       }
 
-      if ((node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement') && node.name === 'a') {
+      if (
+        (node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement') &&
+        node.name === 'a'
+      ) {
         const attributes = node.attributes ?? [];
         const rel = attributes.find((attribute) => attribute.name === 'rel');
         node.attributes = [
           ...attributes.filter((attribute) => !['target', 'rel'].includes(attribute.name)),
           { type: 'mdxJsxAttribute', name: 'target', value: '_blank' },
-          { type: 'mdxJsxAttribute', name: 'rel', value: addNoopener(typeof rel?.value === 'string' ? rel.value : '').join(' ') },
+          {
+            type: 'mdxJsxAttribute',
+            name: 'rel',
+            value: addNoopener(typeof rel?.value === 'string' ? rel.value : '').join(' '),
+          },
         ];
       }
 
