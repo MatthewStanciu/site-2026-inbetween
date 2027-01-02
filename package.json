@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "test": "node --import=tsx --test tests/*.test.ts",
+    "db:migrate": "node --env-file-if-exists=.env.local --import=tsx scripts/migrate-stream.ts",
     "build": "astro check && astro build",
     "preview": "astro preview"
   },
@@ -17,11 +19,14 @@
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
+    "@astrojs/vercel": "12.0.3",
+    "@neondatabase/serverless": "1.2.2",
     "@resvg/resvg-js": "2.6.2",
     "astro": "^7.5.2",
     "hast-util-from-html": "2.1.0",
     "hast-util-to-html": "9.0.7",
     "hast-util-to-text": "4.0.5",
+    "marked": "18.4.5",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "satori": "0.67.1"
@@ -31,6 +36,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "tsx": "4.23.18",
     "typescript": "^5.9.3"
   }
 }

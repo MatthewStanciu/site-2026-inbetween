@@ -168,23 +168,82 @@ There are no comments or engagement counts. Stream entries have their own tab
 and stay out of the posts/notes lists and `/rss.xml`; their RSS feed is `/stream/rss.xml`.
 Legacy `/log/` URLs redirect to `/stream/`, including entry permalinks and RSS.
 
-Create an `.mdx` file in `src/content/stream/`, named with its creation timestamp
-in Unix seconds, such as `1798855832.mdx`. `Math.floor(Date.now() / 1000)` gives
-the current timestamp in seconds. No title is needed.
+### Publishing through the API
 
-```yaml
----
-pubDate: 2027-01-01T21:10:00-05:00
----
+Streams live in Neon Postgres. The stream index, permalink pages, RSS, and
+sharing endpoints render on demand, so a write is visible without a deployment.
+Writing posts and notes continue to use MDX files and static rendering.
+Stream bodies use sanitized Markdown, including links and images; they do not execute MDX or JavaScript.
 
-A small thought that doesn’t need a whole post.
+The Vercel project has `DATABASE_URL` and a private `STREAM_API_TOKEN` configured.
+Local credentials are in ignored `.env.local`; `.env.example` documents the keys.
+Never prefix these secrets with `PUBLIC_` or include the publishing token in a URL.
+The current integration connects development, preview, and production to the same
+stream database: writes from any of those environments affect the same entries.
+
+```sh
+# Load the ignored local environment into your shell.
+set -a
+source .env.local
+set +a
+
+# Publish now. The response contains the new ID and permalink.
+curl https://www.matthewstanciu.com/api/stream \
+  -H "Authorization: Bearer $STREAM_API_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"body":"a little thought. **hello**, stream."}'
+
+# Edit an entry without changing its permalink.
+curl -X PATCH https://www.matthewstanciu.com/api/stream/ENTRY_ID \
+  -H "Authorization: Bearer $STREAM_API_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"body":"an updated thought."}'
+
+# Delete an entry.
+curl -X DELETE https://www.matthewstanciu.com/api/stream/ENTRY_ID \
+  -H "Authorization: Bearer $STREAM_API_TOKEN"
 ```
 
-Use a full timestamp with a timezone offset for `pubDate` to record the time of an entry.
-The numeric filename becomes the permalink, so keep it stable after publishing.
-Every stream file is an entry and appears in the feed and RSS on deployment.
-An optional `rssGuid` preserves an existing RSS identity if a permalink changes.
-The entry `1798870552.mdx` is a placeholder to edit or replace.
+`POST` accepts a required Markdown `body` and an optional ISO-8601 `pubDate` with
+its timezone. `PATCH` accepts either or both fields. Dates default to now when
+creating an entry. Bodies must be nonempty, at most 100,000 characters, and JSON
+requests must fit within 128,000 bytes. Unknown fields are rejected.
+
+`GET /api/stream` is public and returns the latest 50 entries; `?limit=1` through
+`?limit=100` controls the count. `GET /api/stream/ENTRY_ID` reads one entry.
+Writes require the bearer token and return 401 when it is missing or incorrect.
+Creation returns 201 with a `Location` header, edits return 200, and deletion
+returns 204. Missing entries return 404. Responses are not cached by the CDN.
+
+IDs are Unix timestamps in seconds, preserving the existing permalink format.
+Creating two entries for the same second returns 409 rather than overwriting one;
+retry with a different publication timestamp. Editing `pubDate` never changes the
+ID, sharing identity, or RSS identity. RSS contains the latest 100 entries.
+
+### macOS publishing shortcut
+
+The local **Post to Stream** shortcut accepts shared text or prompts for multiline
+text when run from Shortcuts or Spotlight. It posts Markdown directly to the
+production API and returns the new entry’s URL. Empty input exits without posting.
+
+Authentication is read from the ignored, owner-readable `.env.stream-shortcut.txt`
+file in this checkout. Keep that file in place; update its contents if
+`STREAM_API_TOKEN` changes. The token is not embedded in the shortcut or its signed
+export. A shortcut imported on another Mac needs its File action reconnected to a
+local token file. This local setup does not configure publishing from iOS.
+
+### Database setup and migration
+
+```sh
+pnpm db:migrate
+pnpm test
+```
+
+The migration creates the schema from `db/001_stream.sql` and imports the original
+entry from `db/stream-seed.json`, keeping its body, date, URL, and preview identity.
+The database records the import, so rerunning the migration neither overwrites
+edits nor brings back deleted entries. The seed file is an initial migration
+snapshot; the database is the source of truth after migration.
 
 ### Stream sharing previews
 
@@ -197,7 +256,7 @@ Each entry advertises an `application/activity+json` alternate at
 `/users/matthew/statuses/<numeric-id>`, containing an ActivityStreams `Note`.
 The author’s `Person` object is `/users/matthew.json`. A read-only
 Mastodon-compatible status response at `/api/v1/statuses/<numeric-id>` supports
-clients that use Mastodon’s preview format. These are static
+clients that use Mastodon’s preview format. These are database-backed
 preview representations. Preview IDs are derived from the original entry identity
 and follow the same `rssGuid` convention when an entry is renamed.
 
@@ -208,7 +267,7 @@ The payload stays within Discord’s 3,000-byte limit, omitting excess media and
 then truncating long text as needed. There is no oEmbed override or Twitter mimic.
 ActivityStreams and Open Graph remain available for Messages and other clients.
 
-Vercel headers preserve the JSON content types for these static endpoints.
+The endpoints return their JSON content types and disable CDN caching.
 Development and preview deployments use their own hostname for discovery and media
 URLs; canonical page links continue to use the production site.
 
@@ -220,9 +279,10 @@ card layout and truncation are controlled by those apps and may be cached.
 
 ```sh
 pnpm build
-pnpm preview
+vercel deploy
 ```
 
-The build runs Astro’s type checks and writes a static site to `dist/`. The
-Vercel configuration uses the Astro preset and Node 24. No server adapter is
-needed for this static site.
+The build runs Astro’s type checks and uses the Vercel adapter on Node 24.
+The homepage and writing pages remain static; stream routes and the publishing
+API run as Vercel functions. The adapter writes deployment output to `.vercel/output`.
+Run `pnpm test` for the API, authentication, rendering, and preview checks.

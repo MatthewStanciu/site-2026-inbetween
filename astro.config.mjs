@@ -2,11 +2,13 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
+import vercel from '@astrojs/vercel';
 import rehypeNewTabLinks from './src/plugins/rehype-new-tab-links.mjs';
 
 export default defineConfig({
   site: 'https://matthewstanciu.com',
   output: 'static',
+  adapter: vercel(),
   redirects: {
     '/stream/2027-01-01-hello': '/stream/1798855832/',
     '/log/2027-01-01-hello': '/stream/1798855832/',

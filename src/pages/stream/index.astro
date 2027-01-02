@@ -4,6 +4,8 @@ import StreamEntry from '../../components/StreamEntry.astro';
 import WritingTabs from '../../components/WritingTabs.astro';
 import { getStreamEntries } from '../../lib/stream';
 
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
 const entries = await getStreamEntries();
 ---
 
