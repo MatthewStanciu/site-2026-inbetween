@@ -22,12 +22,4 @@ const writing = defineCollection({
   }),
 });
 
-const stream = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/stream' }),
-  schema: z.object({
-    pubDate: z.coerce.date(),
-    rssGuid: z.url().optional(),
-  }),
-});
-
-export const collections = { writing, stream };
+export const collections = { writing };

@@ -1,24 +1,15 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StreamEntry from '../../components/StreamEntry.astro';
-import { getStreamEntries, formatStreamDate } from '../../lib/stream';
+import { getStreamEntry, formatStreamDate } from '../../lib/stream';
 import { getSocialOrigin } from '../../lib/site';
 import { renderStreamPreview, STREAM_AUTHOR, STREAM_SITE_NAME } from '../../lib/stream-social';
 import { serializeStreamDiscordEmbed } from '../../lib/stream-discord';
 
-export async function getStaticPaths() {
-  return (await getStreamEntries()).map((entry) => ({
-    params: { id: entry.id },
-    props: { entry },
-  }));
-}
-
-interface Props {
-  entry: CollectionEntry<'stream'>;
-}
-
-const { entry } = Astro.props;
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+const entry = await getStreamEntry(Astro.params.id ?? '');
+if (!entry) return new Response('Stream entry not found.', { status: 404 });
 const socialOrigin = getSocialOrigin(Astro.url, Astro.site);
 const preview = await renderStreamPreview(entry, socialOrigin);
 const photo = preview.media.find((media) => media.type === 'image');
@@ -48,6 +39,7 @@ const discordEmbed = serializeStreamDiscordEmbed(
   pageClass="writing-page"
   article
   publishedDate={entry.data.pubDate}
+  updatedDate={entry.data.updatedDate}
   feed={{ href: '/stream/rss.xml', title: 'matthew! — stream' }}
 >
   {discordEmbed && (

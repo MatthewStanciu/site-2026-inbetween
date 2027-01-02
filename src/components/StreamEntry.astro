@@ -1,14 +1,17 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
-import { formatStreamDate } from '../lib/stream';
+import { formatStreamDate, type StreamEntry } from '../lib/stream';
+import { renderStreamMarkdown } from '../lib/stream-markdown';
 
 interface Props {
-  entry: CollectionEntry<'stream'>;
+  entry: StreamEntry;
   detail?: boolean;
 }
 
 const { entry, detail = false } = Astro.props;
-const { Content } = await render(entry);
+const content = await renderStreamMarkdown(
+  entry.body,
+  new URL(`/stream/${entry.id}/`, Astro.url).href,
+);
 const date = formatStreamDate(entry.data.pubDate);
 ---
 
@@ -31,5 +34,5 @@ const date = formatStreamDate(entry.data.pubDate);
       </a>
     )}
   </header>
-  <div class="post-content stream-content"><Content /></div>
+  <div class="post-content stream-content" set:html={content.html} />
 </article>

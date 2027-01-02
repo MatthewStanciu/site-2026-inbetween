@@ -13,18 +13,23 @@
     "preview": "astro preview",
     "format": "node scripts/copy-quotes.mjs --write && biome format --write .",
     "format:check": "biome format . && node scripts/copy-quotes.mjs",
-    "format:copy": "node scripts/copy-quotes.mjs --write"
+    "format:copy": "node scripts/copy-quotes.mjs --write",
+    "test": "node --import=tsx --test tests/*.test.ts",
+    "db:migrate": "node --env-file-if-exists=.env.local --import=tsx scripts/migrate-stream.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
+    "@astrojs/vercel": "12.0.3",
+    "@neondatabase/serverless": "1.2.2",
     "@resvg/resvg-js": "2.6.2",
     "astro": "^7.5.2",
     "hast-util-from-html": "2.1.0",
     "hast-util-to-html": "9.0.7",
     "hast-util-to-text": "4.0.5",
+    "marked": "18.4.5",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "satori": "0.67.1"
@@ -41,6 +46,7 @@
     "remark-mdx": "3.1.1",
     "remark-parse": "11.0.0",
     "smartypants": "0.2.2",
+    "tsx": "4.23.18",
     "typescript": "^5.9.3",
     "unified": "11.0.5"
   }

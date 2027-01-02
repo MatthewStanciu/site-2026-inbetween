@@ -1,17 +1,13 @@
 import type { APIRoute } from 'astro';
-import type { CollectionEntry } from 'astro:content';
 import { getSocialOrigin } from '../../../../lib/site';
-import {
-  getStreamSocialPaths,
-  renderStreamPreview,
-  socialJson,
-  streamStatus,
-} from '../../../../lib/stream-social';
+import { getStreamEntryBySocialId } from '../../../../lib/stream';
+import { renderStreamPreview, socialJson, streamStatus } from '../../../../lib/stream-social';
 
-export const getStaticPaths = getStreamSocialPaths;
+export const prerender = false;
 
-export const GET: APIRoute = async ({ props, url, site }) => {
-  const entry = props.entry as CollectionEntry<'stream'>;
+export const GET: APIRoute = async ({ params, url, site }) => {
+  const entry = await getStreamEntryBySocialId(params.id ?? '');
+  if (!entry) return new Response('Stream entry not found.', { status: 404 });
   const preview = await renderStreamPreview(entry, getSocialOrigin(url, site));
   return socialJson(streamStatus(entry, preview));
 };
