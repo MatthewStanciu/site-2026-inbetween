@@ -26,7 +26,7 @@ export function serializeStreamDiscordEmbed(preview: Preview, author: string, da
         {
           type: 9,
           components: [{ type: 10, content: `**[${escapeMarkdown(author)}](${new URL('/', preview.url).href})**` }],
-          accessory: { type: 11, media: { url: preview.iconUrl }, description: author },
+          accessory: { type: 11, size: 4, media: { url: preview.iconUrl }, description: author },
         },
         ...(body.content ? [body] : []),
         ...(gallery.items.length ? [gallery] : []),
