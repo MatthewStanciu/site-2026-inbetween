@@ -29,6 +29,14 @@ p {
 
 a {
   color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+h1 {
+  text-wrap: balance;
 }
 
 img {
@@ -87,6 +95,10 @@ img {
   overflow-wrap: anywhere;
 }
 
+.writing-list:not(.addendum-list) > li:not([hidden]) ~ li:not([hidden]) {
+  margin-top: 1.5rem;
+}
+
 .writing-date {
   display: block;
   margin-top: 0.2rem;
@@ -126,13 +138,58 @@ img {
 
 .writing-filters {
   margin-block: 0 1.75rem;
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
 .writing-filters a[aria-current="page"] {
   color: #3a5142;
-  text-decoration: none;
   font-weight: 700;
+}
+
+.writing-index-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.writing-index-controls .writing-filters {
+  margin: 0;
+}
+
+.writing-index-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+  font-size: 0.925rem;
+}
+
+.notes-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #68705c;
+  font-size: 0.925rem;
+  cursor: pointer;
+}
+
+.notes-toggle[hidden] {
+  display: none;
+}
+
+.notes-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--link-color);
+}
+
+.writing-results > .writing-list {
+  position: relative;
+  overflow-anchor: none;
 }
 
 .stream-feed {
@@ -141,7 +198,7 @@ img {
 
 .stream-entry {
   position: relative;
-  font-size: 1rem;
+  font-size: inherit;
 }
 
 .stream-feed > .stream-entry {
@@ -179,7 +236,6 @@ img {
 .stream-date {
   color: #68705c;
   font-size: 0.875rem;
-  text-decoration: none;
 }
 
 .stream-permalink::after {
@@ -198,7 +254,9 @@ img {
   outline-offset: 4px;
 }
 
-.stream-entry:not(.stream-entry-detail) .stream-content :is(a, button, input, textarea, select, summary, audio, video) {
+.stream-entry:not(.stream-entry-detail)
+  .stream-content
+  :is(a, button, input, textarea, select, summary, audio, video) {
   position: relative;
   z-index: 1;
 }
@@ -363,6 +421,18 @@ code {
 }
 
 @media (width < 1100px) {
+  body.home {
+    width: auto;
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .home-layout .bio {
+    width: calc(100% - 24px);
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
   .home-layout .portrait {
     margin-top: 3rem;
   }

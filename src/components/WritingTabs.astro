@@ -1,12 +1,12 @@
 ---
 interface Props {
-  active: 'post' | 'note' | 'stream';
+  active?: 'post' | 'stream';
+  writingLabel?: string;
 }
 
-const { active } = Astro.props;
+const { active, writingLabel = 'writing' } = Astro.props;
 const tabs = [
-  { label: 'posts', href: '/writing/', type: 'post' },
-  { label: 'notes', href: '/writing/notes/', type: 'note' },
+  { label: writingLabel, href: '/writing/', type: 'post' },
   { label: 'stream', href: '/stream/', type: 'stream' },
 ];
 ---

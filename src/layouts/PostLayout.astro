@@ -34,7 +34,7 @@ const addendums = (await getPosts(import.meta.env.DEV))
 >
   <main>
     <nav class="page-nav" aria-label="Writing navigation">
-      <a href={post.data.type === 'note' ? '/writing/notes/' : '/writing/'}>{post.data.type === 'note' ? 'all notes' : 'all posts'}</a>
+      <a href={post.data.type === 'note' ? '/writing/?notes=1' : '/writing/'}>all writing</a>
       {parent && <a class="parent-post-link" href={`/writing/${parent.id}/`}>← {parent.data.title}</a>}
     </nav>
     <article>
@@ -51,7 +51,7 @@ const addendums = (await getPosts(import.meta.env.DEV))
         {addendums.length > 0 && <>
           <Hr />
           {addendums.map((addendum) => (
-            <p><a href={`/writing/${addendum.id}/`}>Addendum: {addendum.data.title}</a></p>
+            <p><a href={`/writing/${addendum.id}/`}><span class="writing-label">Addendum:</span>{' '}{addendum.data.title}</a></p>
           ))}
         </>}
       </div>
