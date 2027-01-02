@@ -1,18 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
-import { getPostGroups } from '../../lib/posts';
-
-const groups = await getPostGroups(import.meta.env.DEV);
+import WritingIndex from '../../layouts/WritingIndex.astro';
 ---
 
-<BaseLayout title="writing" pageClass="writing-page">
-  <main>
-    <nav class="page-nav" aria-label="Site navigation">
-      <a href="/">matthew!</a>
-      <a href="/rss.xml">RSS</a>
-    </nav>
-    <h1>writing</h1>
-    {groups.length === 0 ? <p>No posts yet.</p> : <PostList groups={groups} openInNewTab={false} />}
-  </main>
-</BaseLayout>
+<WritingIndex />

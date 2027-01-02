@@ -2,7 +2,7 @@
   font-family: "ABC Prophet";
   src: url("/ABCProphetVariableEdu-Regular.woff2") format("woff2");
   font-weight: 100 800;
-  font-display: swap;
+  font-display: block;
 }
 
 :root {
@@ -72,6 +72,10 @@ img {
   font-size: 0.9828125rem;
 }
 
+.writing-separator {
+  color: #68705c;
+}
+
 .writing-list {
   list-style: none;
   padding: 0;
@@ -120,6 +124,121 @@ img {
   max-width: 620px;
 }
 
+.writing-filters {
+  display: flex;
+  gap: 1.25rem;
+  margin-block: 0 1.75rem;
+  font-size: 1rem;
+}
+
+.writing-filters a[aria-current="page"] {
+  color: #3a5142;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.stream-feed {
+  margin-top: 2rem;
+}
+
+.stream-entry {
+  position: relative;
+  font-size: 1rem;
+}
+
+.stream-feed > .stream-entry {
+  isolation: isolate;
+}
+
+.stream-feed > .stream-entry::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+  z-index: -1;
+  border-radius: 0.35rem;
+  background: rgb(0 80 50 / 5%);
+  opacity: 0;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+
+.stream-feed > .stream-entry:is(:hover, :focus-within)::before {
+  opacity: 1;
+}
+
+.stream-feed > .stream-entry:is(:hover, :focus-within) .stream-date {
+  color: var(--link-color);
+}
+
+.stream-feed > .stream-entry + .stream-entry {
+  margin-top: 2rem;
+}
+
+.stream-entry-header {
+  margin-bottom: 0.5rem;
+}
+
+.stream-date {
+  color: #68705c;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.stream-permalink::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+  border-radius: 0.35rem;
+}
+
+.stream-permalink:focus-visible {
+  outline: none;
+}
+
+.stream-permalink:focus-visible::after {
+  outline: 2px solid var(--link-color);
+  outline-offset: 4px;
+}
+
+.stream-entry:not(.stream-entry-detail) .stream-content :is(a, button, input, textarea, select, summary, audio, video) {
+  position: relative;
+  z-index: 1;
+}
+
+.stream-entry-detail {
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+
+.stream-entry-detail .stream-entry-header {
+  margin-bottom: 1.5rem;
+}
+
+.stream-detail-date {
+  margin: 0;
+  color: #68705c;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.post-content.stream-content {
+  line-height: 1.65;
+}
+
+.stream-entry-detail .stream-content {
+  line-height: 1.75;
+}
+
+.stream-content > :first-child {
+  margin-top: 0;
+}
+
+.stream-content > :last-child {
+  margin-bottom: 0;
+}
+
 .post-header {
   margin-bottom: 2rem;
 }
@@ -143,12 +262,22 @@ img {
   line-height: inherit;
 }
 
+.post-content ul > li::marker {
+  color: var(--link-color);
+}
+
 .post-content hr,
 .post-divider {
   width: 50%;
   margin: 2.5rem auto;
   border: 0;
   border-top: 0.25rem solid var(--link-color);
+}
+
+.post-divider[data-variant="context"] {
+  width: 100%;
+  border-top-width: 1px;
+  border-top-color: #68705c;
 }
 
 .post-content h2,

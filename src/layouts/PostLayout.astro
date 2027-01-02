@@ -1,7 +1,7 @@
 ---
 import { getEntry, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import HorizontalRule from '../components/HorizontalRule.astro';
+import Hr from '../components/Hr.astro';
 import { formatDate, getPosts } from '../lib/posts';
 
 interface Props {
@@ -34,7 +34,7 @@ const addendums = (await getPosts(import.meta.env.DEV))
 >
   <main>
     <nav class="page-nav" aria-label="Writing navigation">
-      <a href="/writing">all posts</a>
+      <a href={post.data.type === 'note' ? '/writing/notes/' : '/writing/'}>{post.data.type === 'note' ? 'all notes' : 'all posts'}</a>
       {parent && <a class="parent-post-link" href={`/writing/${parent.id}/`}>← {parent.data.title}</a>}
     </nav>
     <article>
@@ -49,7 +49,7 @@ const addendums = (await getPosts(import.meta.env.DEV))
       <div class="post-content">
         <slot />
         {addendums.length > 0 && <>
-          <HorizontalRule />
+          <Hr />
           {addendums.map((addendum) => (
             <p><a href={`/writing/${addendum.id}/`}>Addendum: {addendum.data.title}</a></p>
           ))}

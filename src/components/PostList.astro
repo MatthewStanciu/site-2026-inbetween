@@ -23,6 +23,7 @@ const { groups, openInNewTab = true, nested = false } = Astro.props;
             rel={openInNewTab ? 'noopener' : undefined}
           >{post.data.parent && 'Addendum: '}{post.data.title}</a>
           <span class="writing-date">
+            {post.data.type === 'note' && <span class="writing-kind">note · </span>}
             <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
             {post.data.draft && ' · Draft preview'}
           </span>

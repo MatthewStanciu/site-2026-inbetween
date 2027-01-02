@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import WritingTabs from '../components/WritingTabs.astro';
+import { getPostGroups } from '../lib/posts';
+
+interface Props {
+  type?: 'post' | 'note';
+}
+
+const { type = 'post' } = Astro.props;
+const groups = (await getPostGroups(import.meta.env.DEV))
+  .filter(({ post }) => post.data.type === type);
+---
+
+<BaseLayout title={type === 'note' ? 'notes | writing' : 'writing'} pageClass="writing-page">
+  <main>
+    <nav class="page-nav" aria-label="Site navigation">
+      <a href="/">matthew!</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+    <h1>writing</h1>
+    <WritingTabs active={type} />
+    {groups.length === 0
+      ? <p>{type === 'note' ? 'No notes yet.' : 'No posts yet.'}</p>
+      : <PostList groups={groups} openInNewTab={false} />}
+  </main>
+</BaseLayout>

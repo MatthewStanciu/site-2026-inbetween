@@ -16,6 +16,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
+      categories: [post.data.type],
       link: `/writing/${post.id}/`,
       customData: post.data.rssGuid
         ? `<guid isPermaLink="true">${escapeXml(post.data.rssGuid)}</guid>`

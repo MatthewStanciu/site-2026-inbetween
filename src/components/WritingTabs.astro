@@ -1,0 +1,18 @@
+---
+interface Props {
+  active: 'post' | 'note' | 'stream';
+}
+
+const { active } = Astro.props;
+const tabs = [
+  { label: 'posts', href: '/writing/', type: 'post' },
+  { label: 'notes', href: '/writing/notes/', type: 'note' },
+  { label: 'stream', href: '/stream/', type: 'stream' },
+];
+---
+
+<nav class="writing-filters" aria-label="Writing type">
+  {tabs.map((tab) => (
+    <a href={tab.href} aria-current={tab.type === active ? 'page' : undefined}>{tab.label}</a>
+  ))}
+</nav>

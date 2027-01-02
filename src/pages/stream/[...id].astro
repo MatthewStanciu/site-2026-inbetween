@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StreamEntry from '../../components/StreamEntry.astro';
+import { getStreamEntries, formatStreamDate } from '../../lib/stream';
+import { getSocialOrigin } from '../../lib/site';
+import { renderStreamPreview, STREAM_AUTHOR, STREAM_SITE_NAME } from '../../lib/stream-social';
+
+export async function getStaticPaths() {
+  return (await getStreamEntries())
+    .map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'stream'>;
+}
+
+const { entry } = Astro.props;
+const preview = await renderStreamPreview(entry, getSocialOrigin(Astro.url, Astro.site));
+const photo = preview.media.find((media) => media.type === 'image');
+---
+
+<BaseLayout
+  title={`stream · ${formatStreamDate(entry.data.pubDate)}`}
+  socialTitle={STREAM_AUTHOR}
+  siteName={STREAM_SITE_NAME}
+  description={preview.text}
+  card={photo ? 'summary_large_image' : 'summary'}
+  activityUrl={preview.activityUrl}
+  image={photo ? {
+    src: photo.url, type: photo.mediaType, width: photo.width, height: photo.height,
+    alt: photo.description ?? 'Image attached to stream entry',
+  } : null}
+  pageClass="writing-page"
+  article
+  publishedDate={entry.data.pubDate}
+  feed={{ href: '/stream/rss.xml', title: 'matthew! — stream' }}
+>
+  <main>
+    <nav class="page-nav" aria-label="Stream navigation">
+      <a href="/stream/">stream</a>
+    </nav>
+    <StreamEntry entry={entry} detail />
+  </main>
+</BaseLayout>
