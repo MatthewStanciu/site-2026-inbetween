@@ -125,8 +125,6 @@ img {
 }
 
 .writing-filters {
-  display: flex;
-  gap: 1.25rem;
   margin-block: 0 1.75rem;
   font-size: 1rem;
 }
