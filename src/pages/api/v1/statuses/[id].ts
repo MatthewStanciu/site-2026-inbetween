@@ -1,7 +1,12 @@
 import type { APIRoute } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import { getSocialOrigin } from '../../../../lib/site';
-import { getStreamSocialPaths, renderStreamPreview, socialJson, streamStatus } from '../../../../lib/stream-social';
+import {
+  getStreamSocialPaths,
+  renderStreamPreview,
+  socialJson,
+  streamStatus,
+} from '../../../../lib/stream-social';
 
 export const getStaticPaths = getStreamSocialPaths;
 
