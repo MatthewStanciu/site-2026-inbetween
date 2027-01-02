@@ -20,6 +20,10 @@ export default defineConfig({
     },
   },
   vite: {
+    optimizeDeps: {
+      // The OG renderer loads a native Node binary, which cannot be pre-bundled.
+      exclude: ['@resvg/resvg-js'],
+    },
     resolve: {
       // Keep Astro’s transitive imports in the prerender bundle under pnpm.
       noExternal: ['cookie', 'zod'],
