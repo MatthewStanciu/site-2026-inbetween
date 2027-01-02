@@ -13,7 +13,11 @@ if (!entry) return new Response('Stream entry not found.', { status: 404 });
 const socialOrigin = getSocialOrigin(Astro.url, Astro.site);
 const preview = await renderStreamPreview(entry, socialOrigin);
 const photo = preview.media.find((media) => media.type === 'image');
-const discordEmbed = serializeStreamDiscordEmbed(preview, STREAM_AUTHOR, formatStreamDate(entry.data.pubDate));
+const discordEmbed = serializeStreamDiscordEmbed(
+  preview,
+  STREAM_AUTHOR,
+  formatStreamDate(entry.data.pubDate),
+);
 ---
 
 <BaseLayout
@@ -23,18 +27,31 @@ const discordEmbed = serializeStreamDiscordEmbed(preview, STREAM_AUTHOR, formatS
   description={preview.text}
   card={photo ? 'summary_large_image' : 'summary'}
   activityUrl={preview.activityUrl}
-  image={photo ? {
-    src: photo.url, type: photo.mediaType, width: photo.width, height: photo.height,
-    alt: photo.description ?? 'Image attached to stream entry',
-  } : null}
+  image={photo
+    ? {
+        src: photo.url,
+        type: photo.mediaType,
+        width: photo.width,
+        height: photo.height,
+        alt: photo.description ?? 'Image attached to stream entry',
+      }
+    : null}
   pageClass="writing-page"
   article
   publishedDate={entry.data.pubDate}
   updatedDate={entry.data.updatedDate}
   feed={{ href: '/stream/rss.xml', title: 'matthew! — stream' }}
 >
-  {discordEmbed && <script slot="head" id="discord:component-embed" type="application/json" is:inline set:html={discordEmbed} />}
-  <meta slot="head" name="theme-color" content="#007c69" />
+  {discordEmbed && (
+    <script
+      slot="head"
+      id="discord:component-embed"
+      type="application/json"
+      is:inline
+      set:html={discordEmbed}
+    />
+  )}
+  <meta slot="head" name="theme-color" content="#007c69">
   <main>
     <nav class="page-nav" aria-label="Stream navigation">
       <a href="/stream/">stream</a>

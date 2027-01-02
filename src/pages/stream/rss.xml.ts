@@ -15,15 +15,22 @@ export async function GET(context: APIContext) {
     title: 'matthew! — stream',
     description: 'Small thoughts and updates by Matthew Stanciu.',
     site: new URL('/stream/', context.site!),
-    items: await Promise.all(entries.map(async (entry) => ({
-      title: formatStreamDate(entry.data.pubDate),
-      pubDate: entry.data.pubDate,
-      content: (await renderStreamMarkdown(entry.body, new URL(`/stream/${entry.id}/`, context.site!).href)).html,
-      link: `/stream/${entry.id}/`,
-      customData: entry.data.rssGuid
-        ? `<guid isPermaLink="true">${escapeXml(entry.data.rssGuid)}</guid>`
-        : undefined,
-    }))),
+    items: await Promise.all(
+      entries.map(async (entry) => ({
+        title: formatStreamDate(entry.data.pubDate),
+        pubDate: entry.data.pubDate,
+        content: (
+          await renderStreamMarkdown(
+            entry.body,
+            new URL(`/stream/${entry.id}/`, context.site!).href,
+          )
+        ).html,
+        link: `/stream/${entry.id}/`,
+        customData: entry.data.rssGuid
+          ? `<guid isPermaLink="true">${escapeXml(entry.data.rssGuid)}</guid>`
+          : undefined,
+      })),
+    ),
   });
   response.headers.set('Cache-Control', 'no-store');
   return response;

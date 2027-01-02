@@ -11,7 +11,12 @@ export async function getStaticPaths() {
 export const GET: APIRoute = async ({ props }) => {
   const post = props.post as CollectionEntry<'writing'>;
   const parent = post.data.parent ? await getEntry(post.data.parent) : undefined;
-  const png = await renderOgImage(post.data.title, post.data.pubDate, post.data.og, parent?.data.title);
+  const png = await renderOgImage(
+    post.data.title,
+    post.data.pubDate,
+    post.data.og,
+    parent?.data.title,
+  );
 
   return new Response(new Uint8Array(png), {
     headers: {

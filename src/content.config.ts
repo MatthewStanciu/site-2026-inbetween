@@ -13,10 +13,12 @@ const writing = defineCollection({
     rssGuid: z.url().optional(),
     draft: z.boolean().default(false),
     parent: reference('writing').optional(),
-    og: z.object({
-      layout: z.enum(['photo', 'portrait']).default('photo'),
-      portrait: z.string().optional(),
-    }).optional(),
+    og: z
+      .object({
+        layout: z.enum(['photo', 'portrait']).default('photo'),
+        portrait: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 

@@ -17,6 +17,23 @@ pnpm dev
 The homepage is `src/pages/index.astro`. Shared styles are in
 `src/styles/global.css`, and files in `public/` are served from the site root.
 
+## Formatting
+
+Run `pnpm format` to format the repo with Biome and convert straight single and
+double quotes in copy to curly quotes. Run `pnpm format:check` to check without
+writing changes.
+
+The `copy/curly-quotes` rule in `scripts/copy-quotes.mjs` handles text in
+Astro/HTML, JSX/TSX, and MDX bodies. It preserves MDX frontmatter, imports,
+expressions, attributes, URLs, link titles, and code blocks/spans. Only copy
+quotes are changed in MDX; Biome does not reformat those files.
+
+Use `pnpm format:copy` for just copy quotes, or pass specific files:
+
+```sh
+pnpm format:copy src/content/writing/community-home.mdx
+```
+
 ## Posts and notes
 
 Create an `.mdx` file in `src/content/writing/`. Its filename becomes its URL, so

@@ -12,7 +12,8 @@ export default defineConfig({
   redirects: {
     '/stream/2027-01-01-hello': '/stream/1798855832/',
     '/log/2027-01-01-hello': '/stream/1798855832/',
-    '/writing/how-to-remove-negativity-from-social-feeds': '/writing/how-to-remove-all-negativity-from-your-social-feeds/',
+    '/writing/how-to-remove-negativity-from-social-feeds':
+      '/writing/how-to-remove-all-negativity-from-your-social-feeds/',
     '/log': '/stream/',
     '/log/[...id]': '/stream/[...id]',
   },

@@ -1,8 +1,9 @@
 // Also supports a dev server that was already running when .env.local was added.
 // Production reads runtime environment variables, never bundled secret values.
 if (import.meta.env?.DEV) {
-  try { process.loadEnvFile('.env.local'); }
-  catch (error) {
+  try {
+    process.loadEnvFile('.env.local');
+  } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }
 }

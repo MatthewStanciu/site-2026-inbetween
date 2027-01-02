@@ -12,8 +12,19 @@ const tabs = [
 ---
 
 <nav class="writing-filters" aria-label="Writing type">
-  {tabs.map((tab, index) => (<>
-    {index > 0 && <>{' '}<span class="writing-separator" aria-hidden="true">/</span>{' '}</>}
-    <a href={tab.href} aria-current={tab.type === active ? 'page' : undefined}>{tab.label}</a>
-  </>))}
+  {tabs.map((tab, index) => (
+    <>
+      {index > 0 && (
+        <>
+          {' '}
+          <span class="writing-separator" aria-hidden="true">
+            /
+          </span>{' '}
+        </>
+      )}
+      <a href={tab.href} aria-current={tab.type === active ? 'page' : undefined}>
+        {tab.label}
+      </a>
+    </>
+  ))}
 </nav>

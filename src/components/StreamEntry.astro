@@ -8,16 +8,28 @@ interface Props {
 }
 
 const { entry, detail = false } = Astro.props;
-const content = await renderStreamMarkdown(entry.body, new URL(`/stream/${entry.id}/`, Astro.url).href);
+const content = await renderStreamMarkdown(
+  entry.body,
+  new URL(`/stream/${entry.id}/`, Astro.url).href,
+);
 const date = formatStreamDate(entry.data.pubDate);
 ---
 
-<article class:list={['stream-entry', { 'stream-entry-detail': detail }]} aria-label={`Stream entry from ${date}`}>
+<article
+  class:list={['stream-entry', { 'stream-entry-detail': detail }]}
+  aria-label={`Stream entry from ${date}`}
+>
   <header class="stream-entry-header">
     {detail ? (
-      <h1 class="stream-detail-date"><time datetime={entry.data.pubDate.toISOString()}>{date}</time></h1>
+      <h1 class="stream-detail-date">
+        <time datetime={entry.data.pubDate.toISOString()}>{date}</time>
+      </h1>
     ) : (
-      <a class="stream-date stream-permalink" href={`/stream/${entry.id}/`} aria-label={`Read stream entry from ${date}`}>
+      <a
+        class="stream-date stream-permalink"
+        href={`/stream/${entry.id}/`}
+        aria-label={`Read stream entry from ${date}`}
+      >
         <time datetime={entry.data.pubDate.toISOString()}>{date}</time>
       </a>
     )}

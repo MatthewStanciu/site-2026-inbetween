@@ -35,7 +35,11 @@ const addendums = (await getPosts(import.meta.env.DEV))
   <main>
     <nav class="page-nav" aria-label="Writing navigation">
       <a href={post.data.type === 'note' ? '/writing/?notes=1' : '/writing/'}>all writing</a>
-      {parent && <a class="parent-post-link" href={`/writing/${parent.id}/`}>← {parent.data.title}</a>}
+      {parent && (
+        <a class="parent-post-link" href={`/writing/${parent.id}/`}>
+          ← {parent.data.title}
+        </a>
+      )}
     </nav>
     <article>
       <header class="post-header">
@@ -43,17 +47,28 @@ const addendums = (await getPosts(import.meta.env.DEV))
         <h1>{title}</h1>
         <p class="post-date">
           <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-          {updatedDate && <> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
+          {updatedDate && (
+            <>
+              {' '}
+              · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+            </>
+          )}
         </p>
       </header>
       <div class="post-content">
         <slot />
-        {addendums.length > 0 && <>
-          <Hr />
-          {addendums.map((addendum) => (
-            <p><a href={`/writing/${addendum.id}/`}><span class="writing-label">Addendum:</span>{' '}{addendum.data.title}</a></p>
-          ))}
-        </>}
+        {addendums.length > 0 && (
+          <>
+            <Hr />
+            {addendums.map((addendum) => (
+              <p>
+                <a href={`/writing/${addendum.id}/`}>
+                  <span class="writing-label">Addendum:</span> {addendum.data.title}
+                </a>
+              </p>
+            ))}
+          </>
+        )}
       </div>
     </article>
   </main>
