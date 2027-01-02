@@ -183,9 +183,16 @@ Each entry advertises an `application/activity+json` alternate at
 `/users/matthew/statuses/<numeric-id>`, containing an ActivityStreams `Note`.
 The author’s `Person` object is `/users/matthew.json`. A read-only
 Mastodon-compatible status response at `/api/v1/statuses/<numeric-id>` supports
-clients such as Discord that use Mastodon’s preview format. These are static
+clients that use Mastodon’s preview format. These are static
 preview representations. Preview IDs are derived from the original entry identity
 and follow the same `rssGuid` convention when an entry is renamed.
+
+Discord gets a [component embed](https://discord.com/developers/link-previews/component-embeds)
+in the page’s head: one portrait beside Matthew’s name, the entry text, attached
+images/videos, and a linked date. This avoids the fabricated federated handle and
+duplicate avatar in its Mastodon layout. The payload stays within Discord’s
+3,000-byte limit, omitting excess media and then truncating long text as needed.
+ActivityStreams and Open Graph remain available for other clients and fallbacks.
 
 Vercel headers preserve the JSON content types for these static endpoints.
 Development and preview deployments use their own hostname for discovery and media

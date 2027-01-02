@@ -5,6 +5,7 @@ import StreamEntry from '../../components/StreamEntry.astro';
 import { getStreamEntries, formatStreamDate } from '../../lib/stream';
 import { getSocialOrigin } from '../../lib/site';
 import { renderStreamPreview, STREAM_AUTHOR, STREAM_SITE_NAME } from '../../lib/stream-social';
+import { serializeStreamDiscordEmbed } from '../../lib/stream-discord';
 
 export async function getStaticPaths() {
   return (await getStreamEntries())
@@ -18,6 +19,7 @@ interface Props {
 const { entry } = Astro.props;
 const preview = await renderStreamPreview(entry, getSocialOrigin(Astro.url, Astro.site));
 const photo = preview.media.find((media) => media.type === 'image');
+const discordEmbed = serializeStreamDiscordEmbed(preview, STREAM_AUTHOR, formatStreamDate(entry.data.pubDate));
 ---
 
 <BaseLayout
@@ -36,6 +38,7 @@ const photo = preview.media.find((media) => media.type === 'image');
   publishedDate={entry.data.pubDate}
   feed={{ href: '/stream/rss.xml', title: 'matthew! — stream' }}
 >
+  {discordEmbed && <script slot="head" id="discord:component-embed" type="application/json" is:inline set:html={discordEmbed} />}
   <main>
     <nav class="page-nav" aria-label="Stream navigation">
       <a href="/stream/">stream</a>
