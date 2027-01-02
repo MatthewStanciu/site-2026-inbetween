@@ -187,15 +187,11 @@ clients that use Mastodon’s preview format. These are static
 preview representations. Preview IDs are derived from the original entry identity
 and follow the same `rssGuid` convention when an entry is renamed.
 
-Stream pages also advertise a JSON oEmbed endpoint at
-`/api/oembed/stream/<entry-id>.json`. It supplies `author_name: Matthew Stanciu`
-and the homepage as `author_url`. The author override alone did not suppress
-Discord’s generated handle. The current experiment also omits `username` and
-`acct` from the preview-only status account, retaining its display name and
-avatar. This deliberately differs from a full Mastodon account and may make
-Discord fall back to Open Graph; its rendering needs a deployed-link test.
-There is no custom Discord
-component payload or Twitter mimic page competing with the native preview.
+Discord gets a [component embed](https://discord.com/developers/link-previews/component-embeds)
+in the page’s head: Matthew’s linked name, the entry text, any attached images or
+videos, and a small linked date. It has no avatar thumbnail or federated handle.
+The payload stays within Discord’s 3,000-byte limit, omitting excess media and
+then truncating long text as needed. There is no oEmbed override or Twitter mimic.
 ActivityStreams and Open Graph remain available for Messages and other clients.
 
 Vercel headers preserve the JSON content types for these static endpoints.

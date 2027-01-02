@@ -179,9 +179,7 @@ export function streamStatus(entry: Entry, preview: Preview) {
     card: null,
     poll: null,
     account: {
-      // Preview-only account: test a name and avatar without supplying a
-      // synthetic federated username for Discord to append to the author row.
-      id: '1', display_name: STREAM_AUTHOR,
+      id: '1', username: 'matthew', acct: 'matthew', display_name: STREAM_AUTHOR,
       url: home, uri: preview.actorUrl, avatar: preview.iconUrl, avatar_static: preview.iconUrl,
       locked: false, bot: false, group: false, discoverable: false,
       created_at: entry.data.pubDate.toISOString(), note: '',
