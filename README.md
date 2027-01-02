@@ -187,19 +187,13 @@ clients that use Mastodon’s preview format. These are static
 preview representations. Preview IDs are derived from the original entry identity
 and follow the same `rssGuid` convention when an entry is renamed.
 
-Discord gets a [component embed](https://discord.com/developers/link-previews/component-embeds)
-in the page’s head: one portrait beside Matthew’s name, the entry text, attached
-images/videos, and a linked date. This avoids the fabricated federated handle and
-duplicate avatar in its Mastodon layout. The payload stays within Discord’s
-3,000-byte limit, omitting excess media and then truncating long text as needed.
-ActivityStreams and Open Graph remain available for other clients and fallbacks.
-
-An isolated experiment at `/previews/x/stream/<entry-id>/` mimics the old
-`twitter-og` metadata: Twitter branding, author tags, the portrait touch icon,
-and a fictitious X status URL. It omits ActivityStreams and Discord components
-so they cannot override the experiment. Share this test URL after deployment
-to check whether Discord selects its native X layout; that behavior is unverified.
-These pages are marked `noindex, nofollow` and are not linked from the site.
+Stream pages also advertise a JSON oEmbed endpoint at
+`/api/oembed/stream/<entry-id>.json`. It supplies `author_name: Matthew Stanciu`
+and the homepage as `author_url`. This experiments with overriding the generated
+federated handle while retaining Discord’s native avatar-and-name row. The actual
+Discord rendering still needs a deployed-link test. There is no custom Discord
+component payload or Twitter mimic page competing with the native preview.
+ActivityStreams and Open Graph remain available for Messages and other clients.
 
 Vercel headers preserve the JSON content types for these static endpoints.
 Development and preview deployments use their own hostname for discovery and media

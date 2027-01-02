@@ -5,7 +5,6 @@ import StreamEntry from '../../components/StreamEntry.astro';
 import { getStreamEntries, formatStreamDate } from '../../lib/stream';
 import { getSocialOrigin } from '../../lib/site';
 import { renderStreamPreview, STREAM_AUTHOR, STREAM_SITE_NAME } from '../../lib/stream-social';
-import { serializeStreamDiscordEmbed } from '../../lib/stream-discord';
 
 export async function getStaticPaths() {
   return (await getStreamEntries())
@@ -17,9 +16,10 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const preview = await renderStreamPreview(entry, getSocialOrigin(Astro.url, Astro.site));
+const socialOrigin = getSocialOrigin(Astro.url, Astro.site);
+const preview = await renderStreamPreview(entry, socialOrigin);
 const photo = preview.media.find((media) => media.type === 'image');
-const discordEmbed = serializeStreamDiscordEmbed(preview, STREAM_AUTHOR, formatStreamDate(entry.data.pubDate));
+const oembedUrl = new URL(`/api/oembed/stream/${entry.id}.json`, socialOrigin).href;
 ---
 
 <BaseLayout
@@ -38,7 +38,8 @@ const discordEmbed = serializeStreamDiscordEmbed(preview, STREAM_AUTHOR, formatS
   publishedDate={entry.data.pubDate}
   feed={{ href: '/stream/rss.xml', title: 'matthew! — stream' }}
 >
-  {discordEmbed && <script slot="head" id="discord:component-embed" type="application/json" is:inline set:html={discordEmbed} />}
+  <link slot="head" rel="alternate" type="application/json+oembed" href={oembedUrl} title={STREAM_AUTHOR} />
+  <meta slot="head" name="theme-color" content="#007c69" />
   <main>
     <nav class="page-nav" aria-label="Stream navigation">
       <a href="/stream/">stream</a>
