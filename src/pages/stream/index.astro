@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StreamEntry from '../../components/StreamEntry.astro';
+import WritingTabs from '../../components/WritingTabs.astro';
+import { getStreamEntries } from '../../lib/stream';
+
+const entries = await getStreamEntries();
+---
+
+<BaseLayout title="stream" pageClass="writing-page" feed={{ href: '/stream/rss.xml', title: 'matthew! — stream' }}>
+  <main>
+    <nav class="page-nav" aria-label="Site navigation">
+      <a href="/">matthew!</a>
+    </nav>
+    <h1>stream</h1>
+    <div class="writing-index-controls">
+      <WritingTabs active="stream" />
+      <div class="writing-index-actions">
+        <a href="/stream/rss.xml">RSS</a>
+      </div>
+    </div>
+    <div class="stream-feed">
+      {entries.length === 0 ? <p>Nothing here yet.</p> : entries.map((entry) => <StreamEntry entry={entry} />)}
+    </div>
+  </main>
+</BaseLayout>

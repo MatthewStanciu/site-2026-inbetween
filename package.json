@@ -19,6 +19,9 @@
     "@astrojs/rss": "^4.0.20",
     "@resvg/resvg-js": "2.6.2",
     "astro": "^7.5.2",
+    "hast-util-from-html": "2.1.0",
+    "hast-util-to-html": "9.0.7",
+    "hast-util-to-text": "4.0.5",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "satori": "0.67.1"

@@ -3,7 +3,56 @@
   "framework": "astro",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/users/matthew.json",
+      "headers": [{ "key": "Content-Type", "value": "application/activity+json; charset=utf-8" }]
+    },
+    {
+      "source": "/users/matthew/statuses/:id",
+      "headers": [{ "key": "Content-Type", "value": "application/activity+json; charset=utf-8" }]
+    },
+    {
+      "source": "/api/v1/statuses/:id",
+      "headers": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }]
+    }
+  ],
   "redirects": [
+    {
+      "source": "/stream/2027-01-01-hello",
+      "destination": "/stream/1798855832/",
+      "permanent": true
+    },
+    {
+      "source": "/stream/2027-01-01-hello/",
+      "destination": "/stream/1798855832/",
+      "permanent": true
+    },
+    {
+      "source": "/log/2027-01-01-hello",
+      "destination": "/stream/1798855832/",
+      "permanent": true
+    },
+    {
+      "source": "/log/2027-01-01-hello/",
+      "destination": "/stream/1798855832/",
+      "permanent": true
+    },
+    {
+      "source": "/log",
+      "destination": "/stream/",
+      "permanent": true
+    },
+    {
+      "source": "/log/",
+      "destination": "/stream/",
+      "permanent": true
+    },
+    {
+      "source": "/log/:path*",
+      "destination": "/stream/:path*",
+      "permanent": true
+    },
     {
       "source": "/writing/how-to-remove-negativity-from-social-feeds",
       "destination": "/writing/how-to-remove-all-negativity-from-your-social-feeds/",

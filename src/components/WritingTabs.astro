@@ -1,0 +1,19 @@
+---
+interface Props {
+  active?: 'post' | 'stream';
+  writingLabel?: string;
+}
+
+const { active, writingLabel = 'writing' } = Astro.props;
+const tabs = [
+  { label: writingLabel, href: '/writing/', type: 'post' },
+  { label: 'stream', href: '/stream/', type: 'stream' },
+];
+---
+
+<nav class="writing-filters" aria-label="Writing type">
+  {tabs.map((tab, index) => (<>
+    {index > 0 && <>{' '}<span class="writing-separator" aria-hidden="true">/</span>{' '}</>}
+    <a href={tab.href} aria-current={tab.type === active ? 'page' : undefined}>{tab.label}</a>
+  </>))}
+</nav>

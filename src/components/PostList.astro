@@ -6,14 +6,16 @@ interface Props {
   groups: PostGroup[];
   openInNewTab?: boolean;
   nested?: boolean;
+  filterNotes?: boolean;
+  showNotes?: boolean;
 }
 
-const { groups, openInNewTab = true, nested = false } = Astro.props;
+const { groups, openInNewTab = true, nested = false, filterNotes = false, showNotes = false } = Astro.props;
 ---
 
-<ul class:list={['writing-list', { 'addendum-list': nested }]}>
+<ul class:list={['writing-list', { 'addendum-list': nested }]} data-writing-filter-list={filterNotes || undefined} id={filterNotes ? 'writing-posts' : undefined}>
   {groups.map(({ post, addendums }) => (
-    <li>
+    <li data-writing-type={filterNotes ? post.data.type : undefined} hidden={filterNotes && post.data.type === 'note' && !showNotes}>
       <div class:list={{ 'addendum-entry': nested }}>
         {nested && <span class="addendum-arrow" aria-hidden="true">↳</span>}
         <div>
@@ -21,7 +23,7 @@ const { groups, openInNewTab = true, nested = false } = Astro.props;
             href={`/writing/${post.id}/`}
             target={openInNewTab ? '_blank' : undefined}
             rel={openInNewTab ? 'noopener' : undefined}
-          >{post.data.parent && 'Addendum: '}{post.data.title}</a>
+          >{post.data.type === 'note' && <><span class="writing-label">Note:</span>{' '}</>}{post.data.parent && <><span class="writing-label">Addendum:</span>{' '}</>}{post.data.title}</a>
           <span class="writing-date">
             <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
             {post.data.draft && ' · Draft preview'}

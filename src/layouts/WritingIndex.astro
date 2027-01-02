@@ -1,0 +1,42 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import WritingTabs from '../components/WritingTabs.astro';
+import { getPostGroups } from '../lib/posts';
+
+interface Props {
+  showNotes?: boolean;
+}
+
+const { showNotes = true } = Astro.props;
+const groups = await getPostGroups(import.meta.env.DEV);
+const hasVisiblePosts = groups.some(({ post }) => showNotes || post.data.type === 'post');
+---
+
+<BaseLayout title="writing" pageClass="writing-page">
+  <main data-writing-index>
+    <nav class="page-nav" aria-label="Site navigation">
+      <a href="/">matthew!</a>
+    </nav>
+    <h1>writing</h1>
+    <div class="writing-index-controls">
+      <WritingTabs active="post" />
+      <div class="writing-index-actions">
+        <label class="notes-toggle" hidden>
+          <input type="checkbox" data-show-notes checked={showNotes} aria-controls="writing-posts" />
+          show notes
+        </label>
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+    {!showNotes && <noscript><p><a href="/writing/notes/">show notes</a></p></noscript>}
+    <div class="writing-results">
+      <PostList groups={groups} openInNewTab={false} filterNotes showNotes={showNotes} />
+      <p data-writing-empty hidden={hasVisiblePosts}>No writing yet.</p>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../scripts/writing-index';
+</script>

@@ -6,6 +6,7 @@ const writing = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/writing' }),
   schema: z.object({
     title: z.string(),
+    type: z.enum(['post', 'note']).default('post'),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     description: z.string().optional(),
@@ -19,4 +20,12 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { writing };
+const stream = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/stream' }),
+  schema: z.object({
+    pubDate: z.coerce.date(),
+    rssGuid: z.url().optional(),
+  }),
+});
+
+export const collections = { writing, stream };

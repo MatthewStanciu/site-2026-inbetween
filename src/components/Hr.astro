@@ -1,0 +1,9 @@
+---
+interface Props {
+  variant?: 'default' | 'context';
+}
+
+const { variant = 'default' } = Astro.props;
+---
+
+<hr class="post-divider" data-variant={variant} />
